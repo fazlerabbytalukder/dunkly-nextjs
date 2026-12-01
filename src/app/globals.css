@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* ---------- Runtime tokens that change per breakpoint (Webflow body vars) ---------- */
+:root {
+  --page-pad: clamp(20px, 4vw, 48px);
+  --section-top: clamp(72px, 10vw, 130px);
+  --section-bottom: clamp(96px, 12vw, 150px);
+  --fs-body: 17px;
+  --fs-lead: 20px;
+  --r-small: 22px;
+  --r-card: 32px;
+}
+@media (max-width: 991px) {
+  :root { --fs-lead: 19px; --r-card: 28px; }
+}
+@media (max-width: 767px) {
+  :root { --fs-body: 16px; --fs-lead: 18px; --r-small: 18px; --r-card: 24px; }
+}
+
+/* ---------- Tailwind theme ---------- */
+@theme {
+  /* Webflow breakpoints → max-lg (<992), max-md (<768), max-sm (<480) */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+
+  --color-cream: #fff3e3;
+  --color-cocoa: #3b1e12;
+  --color-caramel: #f2a541;
+  --color-pink: #f9b9cf;
+  --color-sprinkle: #ff5c9a;
+  --color-cream-tint: #fff3e314;
+  --color-cream-line: #fff3e359;
+  --color-cocoa-line: #3b1e1273;
+
+  --container-main: 1104px;
+  --container-nav: 1344px;
+
+  /* font-size only (no line-height) — line-heights are set explicitly per element */
+  --text-hero: clamp(64px, 13.2vw, 170px);
+  --text-page: clamp(64px, 10vw, 140px);
+  --text-section: clamp(52px, 8.4vw, 108px);
+  --text-card: clamp(30px, 3.4vw, 42px);
+  --text-item: clamp(24px, 2.4vw, 30px);
+  --text-footer-title: clamp(38px, 4.2vw, 54px);
+  --text-wordmark: clamp(110px, 25vw, 360px);
+  --text-pdp: clamp(48px, 6vw, 84px);
+
+  --shadow-cocoa-5: 0 5px 0 0 #3b1e12;
+  --shadow-cocoa-8: 0 8px 0 0 #3b1e12;
+  --shadow-cocoa-18: 0 18px 0 0 #3b1e12;
+  --shadow-caramel-6: 0 6px 0 0 #f2a541;
+  --shadow-caramel-8: 0 8px 0 0 #f2a541;
+  --shadow-caramel-18: 0 18px 0 0 #f2a541;
+  --shadow-drawer: 0 5px 25px 0 #00000040;
+
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-drawer: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@theme inline {
+  --font-display: var(--font-bagel), "Bagel Fat One", sans-serif;
+  --font-body: var(--font-outfit), Outfit, sans-serif;
+  --radius-small: var(--r-small);
+  --radius-card: var(--r-card);
+  --text-body: var(--fs-body);
+  --text-lead: var(--fs-lead);
+}
+
+/* ---------- Webflow parity base styles (these matter for pixel accuracy) ---------- */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-cocoa);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.55em;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    margin: 0;
+  }
+  /* Webflow gives every <p> margin-bottom:10px and color cocoa — keep it */
+  p { margin: 0 0 10px; color: var(--color-cocoa); }
+  a { color: var(--color-cocoa); text-decoration: underline; }
+  img { display: inline-block; max-width: 100%; vertical-align: middle; }
+  button { cursor: pointer; }
+  input::placeholder { color: #999; }
+}
+
+/* ---------- Anti-flicker (Webflow IX3 parity) ----------
+   Elements are hidden until GSAP has applied their "from" state,
+   then SiteAnimations adds .anim-ready to <html>. */
+html.js:not(.anim-ready) :is([data-anim="nav-bar"], [data-anim^="pdp-"], [data-ix]) {
+  visibility: hidden;
+}
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  html.js:not(.anim-ready) :is(
+    [data-split],
+    [data-anim="lead"],
+    [data-anim="step-card"],
+    [data-anim="box-card"],
+    [data-anim="lineup-item"],
+    [data-anim="footer-club"],
+    [data-anim="footer-cols"],
+    [data-anim="footer-donut"]
+  ) {
+    visibility: hidden;
+  }
+}
